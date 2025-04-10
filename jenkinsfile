@@ -1,0 +1,44 @@
+pipeline {
+    agent any
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        
+        stage('Build') {
+            steps {
+                // Add your build commands here
+                sh 'echo "Building the application"'
+                // Example: sh 'mvn clean install'
+            }
+        }
+        
+        stage('Test') {
+            steps {
+                // Add your test commands here
+                sh 'echo "Running tests"'
+                // Example: sh 'mvn test'
+            }
+        }
+        
+        stage('Deploy') {
+            steps {
+                // Add your deployment commands here
+                sh 'echo "Deploying the application"'
+                // Example: sh 'docker build -t myapp .'
+            }
+        }
+    }
+    
+    post {
+        success {
+            echo 'Pipeline completed successfully!'
+        }
+        failure {
+            echo 'Pipeline failed!'
+        }
+    }
+}
